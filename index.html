@@ -527,6 +527,13 @@ nav::after {
   transform: translateY(8px);
   animation: appear var(--t-entra) var(--ease-out) 0.4s forwards;
 }
+.hero-position:has(+ .hero-local) { margin-bottom: 0.4rem; }
+.hero-local {
+  font-family: var(--f-mono); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--t-3); margin: 0 0 1.5rem calc(20px + 0.75rem);
+  opacity: 0; transform: translateY(8px);
+  animation: appear var(--t-entra) var(--ease-out) 0.45s forwards;
+}
 .hero-position::before {
   content: '';
   display: block;
@@ -1853,7 +1860,7 @@ img, svg, canvas, video { max-width: 100%; }
     line-height: 0.95;
     margin-bottom: 0.15em;
   }
-  .hero-position { font-size: 1rem; }
+  .hero-position { font-size: 0.9375rem; letter-spacing: 0.03em; }
   .hero-statement {
     font-size: 0.95rem;
     line-height: 1.78;
@@ -2479,6 +2486,7 @@ html.sr-on #hero { overflow: clip; }
 /* 2b · Pausa a entrada do hero enquanto o pré-carregamento cobre a tela */
 html.pl-ativo .hl-in,
 html.pl-ativo .hero-position,
+html.pl-ativo .hero-local,
 html.pl-ativo .hero-statement,
 html.pl-ativo .hero-actions,
 html.pl-ativo .hero-metrics { animation-play-state: paused; }
@@ -3039,7 +3047,7 @@ html.fundo-escuro::-webkit-scrollbar-thumb { background: #74D3AA; border-color: 
   html.pl-ativo::before, #pl, #nav, #mobile-menu, #dot, #dot-ring, #dot-label,
   canvas, .rolagem, .foto-arco, .hm-scan, .acc-icon, .divider, #proj-map { display: none !important; }
 
-  .hero-name, .hl-in, .hero-inner, .hero-position, .hero-statement, .hero-actions, .hero-metrics,
+  .hero-name, .hl-in, .hero-inner, .hero-position, .hero-local, .hero-statement, .hero-actions, .hero-metrics,
   .hm-value, .hm-label, .hm-base, .hero-foto-wrap, .hero-foto-anel, .hero-foto, .fade-up,
   #diferenciais .diff-stage, #diferenciais .diff-item {
     opacity: 1 !important; transform: none !important; translate: none !important;
@@ -3168,7 +3176,8 @@ html.fundo-escuro::-webkit-scrollbar-thumb { background: #74D3AA; border-color: 
       <span class="hl"><span class="hl-in">Jéssica</span></span>
       <strong class="hl"><span class="hl-in">Mariano</span></strong>
     </h1>
-    <p class="hero-position">Gerente de Projetos</p>
+    <p class="hero-position">Gerente de Projetos de Software</p>
+    <p class="hero-local">Caruaru, Pernambuco</p>
     <p class="hero-statement">
       Há mais de 12 anos atuo em ambientes onde <strong>resultado não é opcional</strong>: operações em escala nacional, logística, varejo, SaaS e consultoria de software. <strong>Meu trabalho vai muito além de cronogramas e cerimônias</strong>. Envolve transformar objetivos em entregas, organizar o que está caótico, fazer as perguntas certas, dar clareza ao que ainda está indefinido e antecipar problemas antes que comprometam o andamento do projeto.<br><br>
       Na prática, meu papel é aproximar estratégia e execução, alinhando pessoas e processos para que cada decisão tenha consequência no resultado e as soluções construídas <strong>continuem funcionando mesmo depois que o projeto termina</strong>.
@@ -3217,7 +3226,7 @@ html.fundo-escuro::-webkit-scrollbar-thumb { background: #74D3AA; border-color: 
       <p>Minha carreira não começou em projetos. Começou na operação. Antes de liderar iniciativas de software, SaaS e transformação de processos, vivi por anos a rotina de operações, gestão de equipes, indicadores, metas e execução. Foi ali que aprendi uma lição que carrego até hoje: <strong>projeto bom não é o que termina. É o que continua funcionando depois</strong>.</p>
       <p>Ao longo de mais de 12 anos de experiência, atuei em contextos muito diferentes. Foram: varejo, logística, serviços, tecnologia e consultoria. Essa trajetória me deu a capacidade de <strong>enxergar tanto a estratégia quanto a execução</strong>, conectando objetivos de negócio às entregas do dia a dia.</p>
       <p>Gosto de organizar o que está confuso, criar estrutura onde ela não existe e transformar ideias em planos executáveis. Seja reestruturando processos, conduzindo projetos de software ou alinhando stakeholders com interesses distintos, meu foco é sempre o mesmo: <strong>gerar resultado de forma sustentável</strong>.</p>
-      <p>Sou formada em Administração, pós-graduada em Gestão de Projetos, <strong>certificada PSM I e membro do PMI</strong>. Atualmente curso pós-graduação em Gerenciamento de Projetos e Metodologias Ágeis pela PUCRS. Mais do que metodologias e ferramentas, acredito que projetos são feitos por pessoas, processos, decisões e capacidade de execução.</p>
+      <p>Sou Gerente de Projetos de Software em Caruaru, Pernambuco, formada em Administração, pós-graduada em Gestão de Projetos, <strong>certificada PSM I e membro do PMI</strong>. Atualmente curso pós-graduação em Gerenciamento de Projetos e Metodologias Ágeis pela PUCRS. Mais do que metodologias e ferramentas, acredito que projetos são feitos por pessoas, processos, decisões e capacidade de execução.</p>
     </div>
     <div class="about-cards fade-up">
       <div class="acard">
@@ -3767,7 +3776,7 @@ html.fundo-escuro::-webkit-scrollbar-thumb { background: #74D3AA; border-color: 
     </div>
 
     <div class="ff-base">
-      <span>© 2026 Jéssica Mariano · Gerente de Projetos · Caruaru, PE</span>
+      <span>© 2026 Jéssica Mariano · Gerente de Projetos de Software · Caruaru, Pernambuco</span>
     </div>
   </div><!-- /ff-inner -->
   <div class="ff-canvas-col">
