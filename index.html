@@ -2607,6 +2607,14 @@ section:focus { outline: none; }
 /* Diferenciais no celular: sem o contador, que saía da tela antes de mudar; cada item já tem número */
 @media (max-width: 768px) { #diferenciais .diff-meter, #diferenciais .diff-track { display: none; } }
 </style>
+<style>
+/* ═══ MENOS NÚMEROS · 2026-12-24 · número só onde ele conta alguma coisa ═══ */
+.s-label::before, .contact-label::before, .acard-label::before, .edu-v4 .edu-row::after, .edu-v4 .edu-col-label::after { content: none !important; }
+.edu-v4 .edu-row, .edu-v4 .edu-row:nth-child(n) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "grau ano" "escola ano"; }
+@media (max-width: 760px) { .edu-v4 .edu-row, .edu-v4 .edu-row:nth-child(n) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "grau" "escola" "ano"; } }
+.ff-top-line { justify-content: flex-end; }
+@media (max-width: 768px) { .ff-row { position: relative; } .ff-top-line { position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); } }
+</style>
 </head>
 <body>
 <!-- ABERTURA 2026-12 · um fio só: entra pela esquerda, desenha uma pessoa em um traço e sai pela direita, de onde o Hero o recebe -->
@@ -2677,13 +2685,13 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Seções">
   <ol class="mm-lista">
-    <li style="--i:0"><a href="#sobre" class="mobile-nav-link"><span aria-hidden="true">01</span>Sobre</a></li>
-    <li style="--i:1"><a href="#experiencia" class="mobile-nav-link"><span aria-hidden="true">02</span>Experiência</a></li>
-    <li style="--i:2"><a href="#projetos" class="mobile-nav-link"><span aria-hidden="true">03</span>Projetos</a></li>
-    <li style="--i:3"><a href="#stack" class="mobile-nav-link"><span aria-hidden="true">04</span>Métodos</a></li>
-    <li style="--i:4"><a href="#diferenciais" class="mobile-nav-link"><span aria-hidden="true">05</span>Diferenciais</a></li>
-    <li style="--i:5"><a href="#formacao" class="mobile-nav-link"><span aria-hidden="true">06</span>Formação</a></li>
-    <li style="--i:6"><a href="#contato" class="mobile-nav-link"><span aria-hidden="true">07</span>Contato</a></li>
+    <li style="--i:0"><a href="#sobre" class="mobile-nav-link">Sobre</a></li>
+    <li style="--i:1"><a href="#experiencia" class="mobile-nav-link">Experiência</a></li>
+    <li style="--i:2"><a href="#projetos" class="mobile-nav-link">Projetos</a></li>
+    <li style="--i:3"><a href="#stack" class="mobile-nav-link">Métodos</a></li>
+    <li style="--i:4"><a href="#diferenciais" class="mobile-nav-link">Diferenciais</a></li>
+    <li style="--i:5"><a href="#formacao" class="mobile-nav-link">Formação</a></li>
+    <li style="--i:6"><a href="#contato" class="mobile-nav-link">Contato</a></li>
   </ol>
   <div class="mm-acoes"><a href="https://wa.me/5581996404335" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a><a href="curriculo-jessica-mariano.pdf" download="Jéssica Mariano - Gerente de Projetos de Software.pdf">Currículo <span aria-hidden="true">↓</span></a></div>
   <a href="mailto:jessical.mariano@icloud.com" class="mobile-menu-contact" style="--i:8">jessical.mariano@icloud.com</a>
@@ -2933,7 +2941,7 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
     <div class="acc-item fade-up">
       <button type="button" class="acc-trigger" aria-expanded="false">
         <div class="acc-trigger-left">
-          <span class="acc-period">01 · Case de Destaque</span>
+          <span class="acc-period">Case de Destaque</span>
           <span class="acc-company">Mukutu <span class="acc-type">· Em curso</span></span>
           <span class="acc-role">Engenharia de Requisitos do Zero</span>
         </div>
@@ -2961,7 +2969,7 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
     <div class="acc-item fade-up">
       <button type="button" class="acc-trigger" aria-expanded="false">
         <div class="acc-trigger-left">
-          <span class="acc-period">02 · Rollout Nacional</span>
+          <span class="acc-period">Rollout Nacional</span>
           <span class="acc-company">Entretenimento e Varejo</span>
           <span class="acc-role">Padronização em 60+ Unidades</span>
         </div>
@@ -2982,7 +2990,7 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
     <div class="acc-item fade-up">
       <button type="button" class="acc-trigger" aria-expanded="false">
         <div class="acc-trigger-left">
-          <span class="acc-period">03 · Business Intelligence</span>
+          <span class="acc-period">Business Intelligence</span>
           <span class="acc-company">Varejo Nacional</span>
           <span class="acc-role">Power BI em 115 Unidades</span>
         </div>
@@ -3003,7 +3011,7 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
     <div class="acc-item fade-up">
       <button type="button" class="acc-trigger" aria-expanded="false">
         <div class="acc-trigger-left">
-          <span class="acc-period">04 · IA Aplicada</span>
+          <span class="acc-period">IA Aplicada</span>
           <span class="acc-company">Mukutu</span>
           <span class="acc-role">Automação com IA em Gestão de Projetos</span>
         </div>
@@ -3024,7 +3032,7 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
     <div class="acc-item fade-up">
       <button type="button" class="acc-trigger" aria-expanded="false">
         <div class="acc-trigger-left">
-          <span class="acc-period">05 · Canal de Parcerias</span>
+          <span class="acc-period">Canal de Parcerias</span>
           <span class="acc-company">Letalk · SaaS B2B</span>
           <span class="acc-role">Mais de 30% do Novo MRR com Parcerias</span>
         </div>
@@ -3045,7 +3053,7 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
     <div class="acc-item fade-up">
       <button type="button" class="acc-trigger" aria-expanded="false">
         <div class="acc-trigger-left">
-          <span class="acc-period">06 · Governança Operacional</span>
+          <span class="acc-period">Governança Operacional</span>
           <span class="acc-company">Up Car Assistência</span>
           <span class="acc-role">+31% na Receita da Empresa</span>
         </div>
@@ -3225,7 +3233,6 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
     <div class="ff-index">
       <a href="https://wa.me/5581996404335" target="_blank" rel="noopener noreferrer" class="ff-row">
         <span class="ff-top-line">
-          <span class="ff-idx">01</span>
           <span class="ff-arr" aria-hidden="true">↗</span>
         </span>
         <span class="ff-channel">
@@ -3235,7 +3242,6 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
       </a>
       <a href="https://www.linkedin.com/in/jessicamarianos" target="_blank" rel="noopener noreferrer" class="ff-row">
         <span class="ff-top-line">
-          <span class="ff-idx">02</span>
           <span class="ff-arr" aria-hidden="true">↗</span>
         </span>
         <span class="ff-channel">
@@ -3245,7 +3251,6 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
       </a>
       <a href="mailto:jessical.mariano@icloud.com" class="ff-row">
         <span class="ff-top-line">
-          <span class="ff-idx">03</span>
           <span class="ff-arr" aria-hidden="true">↗</span>
         </span>
         <span class="ff-channel">
@@ -3255,7 +3260,6 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
       </a>
       <a href="curriculo-jessica-mariano.pdf" download="Jéssica Mariano - Gerente de Projetos de Software.pdf" class="ff-row ff-cv" aria-label="Baixar currículo em PDF">
         <span class="ff-top-line">
-          <span class="ff-idx">04</span>
           <span class="ff-arr" aria-hidden="true">↓</span>
         </span>
         <span class="ff-channel">
