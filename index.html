@@ -3988,5 +3988,37 @@ document.fonts.ready.then(() => { mede(); if (feito) { risca(1); sec.classList.a
 let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { mede(); if (feito) risca(1); }, 120); });
 })();
 </script>
+<!-- ANEL DO MOUSE 2026-12 · só com mouse: o fio fecha um círculo em volta do ponteiro e diz o que o clique faz -->
+<style>
+.anel { position: fixed; left: 0; top: 0; z-index: 90; width: 0; height: 0; pointer-events: none; --a: #1E6B51; --t: #FFFFFF; }
+.anel.escuro { --a: #74D3AA; --t: #0C0D0D; }
+.anel svg { position: absolute; left: -23px; top: -23px; width: 46px; max-width: none; height: 46px; transform: rotate(-90deg); overflow: visible; }
+.anel circle { fill: none; stroke: var(--a); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 132 264; stroke-dashoffset: 132.5; transition: stroke-dashoffset .22s ease-in, stroke .2s; }
+.anel.on circle { stroke-dashoffset: 0; transition: stroke-dashoffset .45s cubic-bezier(.3, 0, .2, 1), stroke .2s; }
+.anel span { position: absolute; left: 0; bottom: 31px; height: 28px; padding: 0 10px; border-radius: 2px; background: var(--a); color: var(--t); font: 500 .9375rem/28px var(--f-body); white-space: nowrap; opacity: 0; transform: translate(-50%, 8px); transition: opacity .15s, transform .15s, background-color .2s; }
+.anel.on span { opacity: 1; transform: translate(-50%, 0); transition: opacity .25s .14s, transform .35s cubic-bezier(.16, 1, .3, 1) .14s, background-color .2s; }
+@media (prefers-reduced-motion: reduce) { .anel * { transition: none !important; } }
+@media print { .anel { display: none; } }
+</style>
+<script>
+(() => {
+if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+const anel = document.createElement('div'); anel.className = 'anel'; anel.setAttribute('aria-hidden', 'true');
+anel.innerHTML = '<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21"/></svg><span></span>'; document.body.append(anel);
+const txt = anel.lastChild, canal = { 'wa.me': 'conversar', linkedin: 'conectar', mailto: 'escrever', curriculo: 'baixar' };
+/* o que o clique faz em cada lugar; onde não há palavra, não há anel */
+const palavra = e => e.matches('.acc-trigger') ? (e.getAttribute('aria-expanded') == 'true' ? 'fechar' : 'abrir') : e.matches('.fc') ? 'assistir' : canal[Object.keys(canal).find(k => e.getAttribute('href').includes(k))] || '';
+let x = -99, y = -99, ped = 0;
+function quadro() {
+  ped = 0; const sob = document.elementFromPoint(x, y), e = sob && !document.querySelector('dialog[open]') && sob.closest('.acc-trigger, .fc, .ff-row'), p = e ? palavra(e) : '';
+  anel.style.transform = `translate(${x}px, ${y}px)`; anel.classList.toggle('on', !!p); if (!p) return;
+  txt.textContent = p; anel.classList.toggle('escuro', !!e.closest('#contato'));
+}
+const pede = () => { ped ||= requestAnimationFrame(quadro); };
+addEventListener('pointermove', e => { if (e.pointerType != 'mouse') return; x = e.clientX; y = e.clientY; pede(); }, { passive: true });
+addEventListener('scroll', pede, { passive: true }); addEventListener('click', () => setTimeout(pede, 30));
+document.documentElement.addEventListener('mouseleave', () => { x = y = -99; anel.classList.remove('on'); });
+})();
+</script>
 </body>
 </html>
