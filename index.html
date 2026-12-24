@@ -2604,6 +2604,8 @@ section:focus { outline: none; }
   .ff-inner { display: flex; flex-direction: column; } .ff-gente { order: 1; width: 100%; height: 140px; margin: 2.75rem 0 0; } .ff-base { order: 2; }
   .ff-row:hover .ff-arr { color: #74D3AA; }
 }
+/* Diferenciais no celular: sem o contador, que saía da tela antes de mudar; cada item já tem número */
+@media (max-width: 768px) { #diferenciais .diff-meter, #diferenciais .diff-track { display: none; } }
 </style>
 </head>
 <body>
