@@ -2612,6 +2612,8 @@ section:focus { outline: none; }
 .s-label::before, .contact-label::before, .acard-label::before, .edu-v4 .edu-row::after, .edu-v4 .edu-col-label::after { content: none !important; }
 .edu-v4 .edu-row, .edu-v4 .edu-row:nth-child(n) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "grau ano" "escola ano"; }
 @media (max-width: 760px) { .edu-v4 .edu-row, .edu-v4 .edu-row:nth-child(n) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "grau" "escola" "ano"; } }
+/* Formação no celular: as listas ficam empilhadas; 4.5rem era a distância entre as colunas do computador */
+@media (max-width: 760px) { .edu-v4 .edu-grid { gap: 2rem; } }
 .ff-top-line { justify-content: flex-end; }
 @media (max-width: 768px) { .ff-row { position: relative; } .ff-top-line { position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); } }
 </style>
