@@ -2617,6 +2617,25 @@ section:focus { outline: none; }
 .ff-top-line { justify-content: flex-end; }
 @media (max-width: 768px) { .ff-row { position: relative; } .ff-top-line { position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); } }
 </style>
+<style>
+/* ═══ QUEM TRABALHA COMIGO · entre Diferenciais e Formação ═══ */
+#pessoas { background: #E3E1D9; }
+.pe-nota { margin-top: 2.5rem; font: 400 .875rem/1.5 var(--f-body); color: var(--t-1); }
+@media (min-width: 1100px) {
+  #pessoas { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  #pessoas > * { grid-column: 5 / -1; } #pessoas > .s-label { grid-column: 1 / -1; }
+  #pessoas > .s-heading { grid-column: 1 / 5; grid-row: 2 / span 3; position: sticky; top: 96px; padding-right: 24px; font-size: clamp(1.9rem, 2.5vw, 2.5rem); } #pessoas > .s-heading * { white-space: normal; }
+}
+.pe-fios { position: relative; display: grid; gap: 2.25rem; margin: 0; padding: 0; list-style: none; }
+.pe-fios svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #1E6B51; stroke-width: 2; pointer-events: none; }
+.pe-fios li { position: relative; justify-self: start; width: fit-content; max-width: min(34rem, 88%); } .pe-fios li:nth-of-type(even) { justify-self: end; }
+.pe-fios blockquote { margin: 0; padding: 1.25rem 1.5rem; border-radius: var(--r-md); background: #F4F3EF; color: #0C0D0D; font: 500 clamp(1.125rem, 1.5vw, 1.375rem)/1.4 var(--f-heading); letter-spacing: -.01em; text-wrap: balance; }
+.pe-fios li:nth-of-type(even) blockquote { background: #1E6B51; color: #fff; }
+.pe-fios li:last-of-type blockquote { background: #0C0D0D; color: #F4F3EF; font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.15; letter-spacing: -.03em; }
+.pe-fios cite { display: block; width: fit-content; margin-top: .5rem; padding: 0 .4rem 0 0; background: #E3E1D9; font: 400 .9375rem/1.4 var(--f-body); color: var(--t-1); } .pe-fios li:nth-of-type(even) cite { margin-left: auto; padding: 0 0 0 .4rem; }
+.pe-fios.anima li { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); } .pe-fios.anima li.chegou { opacity: 1; transform: none; }
+@media print { .pe-fios svg { display: none; } .pe-fios li { opacity: 1 !important; transform: none !important; break-inside: avoid; } }
+</style>
 </head>
 <body>
 <!-- ABERTURA 2026-12 · um fio só: entra pela esquerda, desenha uma pessoa em um traço e sai pela direita, de onde o Hero o recebe -->
@@ -3171,6 +3190,19 @@ html:not(.pl-ativo) #pl { pointer-events: none; }
 </section>
 
 <div class="divider"></div>
+
+<!-- QUEM TRABALHA COMIGO -->
+<section id="pessoas">
+  <div class="s-label">Quem trabalha comigo</div>
+  <h2 class="s-heading fade-up">O que não aparece<br><strong>em relatório</strong></h2>
+  <ul class="pe-fios"><svg aria-hidden="true"><path/></svg>
+    <li><blockquote>vejo que desenvolvi muito trabalhando com você</blockquote><cite>Desenvolvedor Full Stack Pleno</cite></li>
+    <li><blockquote>nossa, aprendo muita coisa com vc... é um desafio e uma dádiva trabalhar ao seu lado</blockquote><cite>Gerente de Projetos de Tecnologia</cite></li>
+    <li><blockquote>nossa vc é muito organizada, ficou perfeito</blockquote><cite>Desenvolvedor Full Stack Sênior</cite></li>
+    <li><blockquote>Jé, sério.. vc é Jenia</blockquote><cite>Gerente de Projetos de Tecnologia</cite></li>
+  </ul>
+  <p class="pe-nota">Trechos de mensagens reais, publicados sem o nome das pessoas.</p>
+</section>
 
 <!-- FORMAÇÃO -->
 <section id="formacao" class="edu-v4">
@@ -4026,6 +4058,26 @@ const pede = () => { ped ||= requestAnimationFrame(quadro); };
 addEventListener('pointermove', e => { if (e.pointerType != 'mouse') return; x = e.clientX; y = e.clientY; pede(); }, { passive: true });
 addEventListener('scroll', pede, { passive: true }); addEventListener('click', () => setTimeout(pede, 30));
 document.documentElement.addEventListener('mouseleave', () => { x = y = -99; anel.classList.remove('on'); });
+})();
+</script>
+<script>
+/* Quem trabalha comigo: o fio passa por trás das mensagens e chega junto com cada uma */
+(() => {
+const lista = document.querySelector('.pe-fios'), fio = lista.querySelector('path'), itens = [...lista.querySelectorAll('li')], calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let total = 0, ped = 0;
+function anda() {
+  ped = 0; const b = lista.getBoundingClientRect(), k = calmo ? 1 : Math.min(1, Math.max(0, (innerHeight * .78 - b.top) / b.height));
+  fio.style.strokeDashoffset = total * (1 - k);
+  if (!calmo) itens.forEach(e => { if (b.top + e.offsetTop < innerHeight * .82) e.classList.add('chegou'); });
+}
+/* o fio sai pela beirada de cada mensagem, longe do cargo escrito embaixo */
+function mede() {
+  const P = itens.map((e, i) => [i % 2 ? e.offsetLeft + 28 : e.offsetLeft + e.offsetWidth - 28, e.offsetTop + e.firstElementChild.offsetHeight / 2, e.offsetTop + e.offsetHeight]);
+  fio.setAttribute('d', `M${P[0][0]},${P[0][1]}` + P.slice(1).map(([x, y], i) => { const [x0, , fim] = P[i], topo = itens[i + 1].offsetTop, m = (fim + topo) / 2; return `V${fim}C${x0},${m + 8} ${x},${m - 8} ${x},${topo}V${y}`; }).join(''));
+  total = fio.getTotalLength(); fio.style.strokeDasharray = total; anda();
+}
+if (!calmo) { lista.classList.add('anima'); addEventListener('scroll', () => { ped ||= requestAnimationFrame(anda); }, { passive: true }); }
+new ResizeObserver(mede).observe(lista); document.fonts.ready.then(mede);
 })();
 </script>
 </body>
